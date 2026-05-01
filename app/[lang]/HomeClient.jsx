@@ -508,7 +508,7 @@ export default function HomeClient({ dict = { home: {} }, lang = 'sv' }) {
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t) => (
+            {TESTIMONIALS.map((t, i) => (
               <motion.div
                 key={t.name}
                 initial={{ opacity: 0, y: 24 }}
