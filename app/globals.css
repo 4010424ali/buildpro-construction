@@ -1,113 +1,235 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════
+   BuildPro — Google-Level Design System
+   ═══════════════════════════════════════════════ */
+
 @theme {
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-primary: hsl(var(--primary));
+  /* Semantic color aliases pointing at CSS vars */
+  --color-background:         hsl(var(--background));
+  --color-foreground:         hsl(var(--foreground));
+  --color-card:               hsl(var(--card));
+  --color-card-foreground:    hsl(var(--card-foreground));
+  --color-muted:              hsl(var(--muted));
+  --color-muted-foreground:   hsl(var(--muted-foreground));
+  --color-border:             hsl(var(--border));
+  --color-input:              hsl(var(--input));
+  --color-ring:               hsl(var(--ring));
+  --color-primary:            hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
+  --color-secondary:          hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
+  --color-accent:             hsl(var(--accent));
+  --color-accent-foreground:  hsl(var(--accent-foreground));
+  --color-destructive:        hsl(var(--destructive));
+  --color-popover:            hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
 
-  --color-blue-600: #f97316;
-  --color-blue-700: #ea580c;
-  
-  --font-heading: var(--font-heading), 'Plus Jakarta Sans', sans-serif;
-  --font-body: var(--font-body), 'Inter', sans-serif;
+  /* Brand */
+  --color-orange:       #F4520A;
+  --color-orange-dark:  #D94408;
+  --color-orange-light: #F97316;
+  --color-orange-dim:   rgba(244,82,10,0.08);
+  --color-orange-glow:  rgba(244,82,10,0.25);
 
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
+  /* Design tokens */
+  --font-heading: var(--font-heading), 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body:    var(--font-body), 'Inter', system-ui, sans-serif;
+
+  /* Easing */
+  --ease-smooth:  cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:  cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-out:     cubic-bezier(0, 0, 0.2, 1);
+
+  /* Shadows */
+  --shadow-xs:    0 1px 3px rgba(0,0,0,0.08);
+  --shadow-sm:    0 4px 12px rgba(0,0,0,0.1);
+  --shadow-md:    0 8px 30px rgba(0,0,0,0.15);
+  --shadow-lg:    0 20px 60px rgba(0,0,0,0.2);
+  --shadow-xl:    0 32px 80px rgba(0,0,0,0.3);
+  --shadow-glow:  0 0 40px rgba(244,82,10,0.2);
 
   @keyframes accordion-down {
     from { height: 0 }
-    to { height: var(--radix-accordion-content-height) }
+    to   { height: var(--radix-accordion-content-height) }
   }
   @keyframes accordion-up {
     from { height: var(--radix-accordion-content-height) }
-    to { height: 0 }
+    to   { height: 0 }
   }
+  @keyframes marquee {
+    from { transform: translateX(0) }
+    to   { transform: translateX(-50%) }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% center }
+    to   { background-position: 200% center }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) }
+    50%       { transform: translateY(-8px) }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(244,82,10,0.2) }
+    50%       { box-shadow: 0 0 40px rgba(244,82,10,0.5) }
+  }
+
+  --animate-marquee:    marquee 30s linear infinite;
+  --animate-float:      float 4s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2.5s ease-in-out infinite;
 }
 
+/* ── Light/Dark CSS custom properties ── */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 24.6 95% 53.1%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
+    --background:           0 0% 99%;
+    --foreground:           240 10% 4%;
+    --card:                 0 0% 100%;
+    --card-foreground:      240 10% 4%;
+    --popover:              0 0% 100%;
+    --popover-foreground:   240 10% 4%;
+    --primary:              18 95% 50%;
+    --primary-foreground:   0 0% 100%;
+    --secondary:            240 5% 96%;
+    --secondary-foreground: 240 6% 10%;
+    --muted:                240 5% 96%;
+    --muted-foreground:     240 4% 46%;
+    --accent:               240 5% 96%;
+    --accent-foreground:    240 6% 10%;
+    --destructive:          0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 24.6 95% 53.1%;
-    --radius: 0.75rem;
+    --border:               240 6% 90%;
+    --input:                240 6% 90%;
+    --ring:                 18 95% 50%;
+    --radius:               0.75rem;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 24.6 95% 53.1%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 240 3.7% 15.9%;
+    --background:           240 10% 4%;
+    --foreground:           0 0% 98%;
+    --card:                 240 10% 6%;
+    --card-foreground:      0 0% 98%;
+    --popover:              240 10% 4%;
+    --popover-foreground:   0 0% 98%;
+    --primary:              18 95% 50%;
+    --primary-foreground:   0 0% 100%;
+    --secondary:            240 4% 12%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --muted:                240 4% 12%;
+    --muted-foreground:     240 5% 60%;
+    --accent:               240 4% 12%;
+    --accent-foreground:    0 0% 98%;
+    --destructive:          0 63% 31%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 24.6 95% 53.1%;
+    --border:               240 4% 16%;
+    --input:                240 4% 16%;
+    --ring:                 18 95% 50%;
   }
 }
 
+/* ── Base reset ── */
 @layer base {
   * {
-    @apply border-zinc-200 dark:border-zinc-800;
+    @apply border-border;
+    box-sizing: border-box;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased;
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body), sans-serif;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-heading tracking-tight;
+    font-family: var(--font-heading), sans-serif;
+    @apply tracking-tight;
   }
 }
 
-/* Utilities for glassmorphism */
-.glass {
-  @apply bg-background/60 backdrop-blur-xl border border-border/50;
-}
+/* ── Utility classes ── */
+@layer utilities {
+  /* Glassmorphism */
+  .glass {
+    @apply bg-background/60 backdrop-blur-xl border border-border/50;
+  }
+  .glass-dark {
+    background: rgba(10,10,12,0.75);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .glass-orange {
+    background: rgba(244,82,10,0.06);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(244,82,10,0.2);
+  }
 
-.glass-dark {
-  @apply bg-zinc-950/70 backdrop-blur-xl border border-zinc-800/50;
-}
+  /* Text gradients */
+  .text-gradient-orange {
+    background: linear-gradient(135deg, #F4520A, #FF8C42);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-white {
+    background: linear-gradient(135deg, #fff 30%, rgba(255,255,255,0.6) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 
-.text-gradient {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-sky-500;
+  /* Shimmer effect for loading/highlight */
+  .shimmer {
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%);
+    background-size: 200% auto;
+    animation: shimmer 2.5s linear infinite;
+  }
+
+  /* Marquee */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: var(--animate-marquee);
+  }
+  .marquee-pause:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Numbered editorial item */
+  .editorial-num {
+    font-family: var(--font-heading), sans-serif;
+    font-size: clamp(4rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
+    opacity: 0.15;
+    transition: opacity 0.3s ease, color 0.3s ease;
+  }
+
+  /* Focus ring */
+  .focus-ring:focus-visible {
+    outline: 2px solid #F4520A;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Section divider */
+  .divider-orange {
+    width: 48px;
+    height: 3px;
+    background: #F4520A;
+    border-radius: 99px;
+  }
+
+  /* Noise texture overlay */
+  .noise {
+    position: relative;
+  }
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    border-radius: inherit;
+  }
 }
