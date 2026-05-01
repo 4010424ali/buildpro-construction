@@ -1,0 +1,62 @@
+{
+  "navigation": {
+    "home": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "about": "About",
+    "freeQuote": "Free Quote"
+  },
+  "footer": {
+    "desc": "Delivering premium construction and refurbishment across Scandinavia.",
+    "quickLinks": "Quick Links",
+    "contact": "Contact Us",
+    "address": "123 Nordic Way, Stockholm, Sweden",
+    "rights": "All rights reserved.",
+    "servicesList": [
+      "Commercial Construction",
+      "Residential Projects",
+      "Industrial Facilities",
+      "Renovation & Refurbishment",
+      "Project Management"
+    ]
+  },
+  "home": {
+    "badge": "🏆 Scandinavia's #1 Trusted Construction Partner",
+    "title1": "We Build ",
+    "titleStronger": "Stronger.",
+    "title2": "We Build ",
+    "titleSmarter": "Smarter.",
+    "heroDesc": "From groundbreaking to ribbon-cutting, BuildPro delivers commercial, residential, and industrial projects on time, on budget, and built to last a lifetime.",
+    "getQuote": "Get a Free Quote",
+    "viewPortfolio": "View Our Portfolio",
+    "stats": {
+      "projects": "Projects",
+      "yearsExp": "Years Exp",
+      "clientSat": "Client Sat",
+      "workers": "Workers"
+    },
+    "whatWeDo": "What We Do",
+    "compConstruction": "Comprehensive Construction",
+    "compDesc": "From planning to handover, we cover every phase of construction with expert teams and proven processes.",
+    "whyChooseUs": "Why Choose Us",
+    "trustTitle": "Construction You Can Trust",
+    "trustDesc": "We combine decades of on-ground expertise with modern technology to deliver buildings that stand the test of time.",
+    "learnMore": "Learn More About Us",
+    "readyStart": "Ready to Start Your Project?",
+    "talkExpert": "Talk to our expert engineering and design team today and get a detailed, no-obligation architectural quote.",
+    "services": [
+      { "title": "Commercial Construction", "desc": "Office towers, retail centers, and mixed-use developments built to Grade-A standards." },
+      { "title": "Residential Projects", "desc": "Custom homes, housing societies, and luxury apartments delivered with precision." },
+      { "title": "Renovation & Remodeling", "desc": "Breathe new life into existing spaces with structural and interior upgrades." },
+      { "title": "Industrial Facilities", "desc": "Warehouses, factories, and logistics hubs engineered for peak performance." },
+      { "title": "Infrastructure", "desc": "Roads, bridges, and civil works backed by rigorous engineering." },
+      { "title": "Project Management", "desc": "Full-scope oversight — schedule, cost, quality, and stakeholder reporting." }
+    ],
+    "features": [
+      { "title": "Licensed & Certified", "desc": "ISO 9001 quality management certified, adhering to Nordic standards." },
+      { "title": "On-Time Delivery", "desc": "97% of our projects delivered on or before the agreed deadline." },
+      { "title": "Transparent Pricing", "desc": "Detailed estimates upfront — no hidden costs, no surprises at handover." },
+      { "title": "5-Year Warranty", "desc": "Every structure we build carries a comprehensive 5-year warranty." }
+    ]
+  }
+}

@@ -1,67 +1,89 @@
 import Link from 'next/link';
+import { HardHat, MapPin, Phone, Mail } from 'lucide-react';
 
-export default function Footer() {
+export default function Footer({ dict = { footer: {}, navigation: {} }, lang = 'sv' }) {
   return (
-    <footer className="footer">
-      <div className="container">
-        <div className="footer-grid">
+    <footer className="bg-zinc-950 text-zinc-300 border-t border-zinc-900 mt-auto">
+      <div className="container mx-auto px-4 md:px-6 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Brand */}
-          <div className="footer-brand">
-            <div className="navbar-logo logo" style={{ fontSize: '1.25rem' }}>
-              <div className="logo-icon">🏗</div>
-              Build<span className="logo-accent">Pro</span>
-            </div>
-            <p>
-              Building landmark structures and thriving communities across Pakistan
-              since 2006. Quality, integrity, and innovation in every project.
+          <div className="space-y-4">
+            <Link href={`/${lang}`} className="flex items-center gap-2 group">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 text-white">
+                <HardHat size={22} />
+              </div>
+              <span className="font-heading font-bold text-2xl text-white tracking-tight">
+                Build<span className="text-blue-600">Pro</span>
+              </span>
+            </Link>
+            <p className="text-sm text-zinc-400 leading-relaxed max-w-sm">
+              {dict.footer?.desc || "Delivering premium construction and refurbishment across Scandinavia."}
             </p>
-            <div className="socials">
-              {['in', 'fb', 'tw', 'yt'].map((s) => (
-                <div key={s} className="social-btn">{s}</div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="font-heading font-semibold text-white mb-6 uppercase tracking-wider text-sm">{dict.footer?.quickLinks || "Quick Links"}</h3>
+            <ul className="space-y-3 text-sm font-medium">
+              {[
+                { href: `/${lang}/about`, label: dict.navigation?.about || 'About Us' },
+                { href: `/${lang}/projects`, label: dict.navigation?.projects || 'Our Portfolio' },
+                { href: `/${lang}/services`, label: dict.navigation?.services || 'Services' },
+                { href: `/${lang}/contact`, label: dict.navigation?.contact || 'Contact' }
+              ].map(link => (
+                <li key={link.href}>
+                  <Link href={link.href} className="hover:text-blue-600 transition-colors flex items-center gap-2">
+                    <span className="h-1 w-1 bg-blue-600 rounded-full opacity-0 -ml-3 transition-all"></span>
+                    {link.label}
+                  </Link>
+                </li>
               ))}
-            </div>
-          </div>
-
-          <div className="footer-col">
-            <h4>Services</h4>
-            <ul>
-              <li><Link href="/services">Commercial Build</Link></li>
-              <li><Link href="/services">Residential</Link></li>
-              <li><Link href="/services">Renovation</Link></li>
-              <li><Link href="/services">Industrial</Link></li>
-              <li><Link href="/services">Infrastructure</Link></li>
             </ul>
           </div>
 
-          <div className="footer-col">
-            <h4>Company</h4>
-            <ul>
-              <li><Link href="/about">About Us</Link></li>
-              <li><Link href="/about">Our Team</Link></li>
-              <li><Link href="/projects">Projects</Link></li>
-              <li><Link href="/contact">Contact</Link></li>
-              <li><Link href="/contact">Careers</Link></li>
+          {/* Services */}
+          <div>
+            <h3 className="font-heading font-semibold text-white mb-6 uppercase tracking-wider text-sm">{dict.navigation?.services || "Services"}</h3>
+            <ul className="space-y-3 text-sm font-medium">
+              {(dict.footer?.servicesList || [
+                'Commercial Construction',
+                'Residential Projects',
+                'Industrial Facilities',
+                'Renovation & Remodeling',
+                'Project Management'
+              ]).map(s => (
+                <li key={s} className="hover:text-white transition-colors cursor-pointer text-zinc-400">
+                  {s}
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div className="footer-col">
-            <h4>Contact</h4>
-            <ul>
-              <li><a href="tel:+923001234567">+92 300 123 4567</a></li>
-              <li><a href="mailto:info@buildpro.pk">info@buildpro.pk</a></li>
-              <li><a href="#">14-A Gulberg III, Lahore</a></li>
-              <li><a href="#">Islamabad · Karachi</a></li>
-              <li><a href="#">Mon–Sat 8am–6pm</a></li>
+          {/* Contact Details */}
+          <div>
+            <h3 className="font-heading font-semibold text-white mb-6 uppercase tracking-wider text-sm">{dict.footer?.contact || "Contact Us"}</h3>
+            <ul className="space-y-4 text-sm font-medium">
+              <li className="flex items-start gap-3">
+                <MapPin className="text-blue-600 shrink-0 mt-0.5" size={18} />
+                <span className="text-zinc-400">{dict.footer?.address || "123 Nordic Way, Stockholm, Sweden"}</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="text-blue-600 shrink-0" size={18} />
+                <span className="text-zinc-400">+46 8 123 45 67</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="text-blue-600 shrink-0" size={18} />
+                <span className="text-zinc-400">info@buildpro.se</span>
+              </li>
             </ul>
           </div>
         </div>
 
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} BuildPro Construction Ltd. All rights reserved.</span>
-          <div className="certifications">
-            <span className="cert-badge">PEC Registered</span>
-            <span className="cert-badge">ISO 9001</span>
-            <span className="cert-badge">PCATP Member</span>
+        <div className="mt-16 pt-8 border-t border-zinc-800/60 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-medium text-zinc-500">
+          <p>© {new Date().getFullYear()} BuildPro. {dict.footer?.rights || "All rights reserved."}</p>
+          <div className="flex gap-6">
+            <Link href={`/${lang}/privacy`} className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href={`/${lang}/terms`} className="hover:text-white transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

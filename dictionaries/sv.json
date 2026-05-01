@@ -1,0 +1,62 @@
+{
+  "navigation": {
+    "home": "Hem",
+    "services": "Tjänster",
+    "projects": "Projekt",
+    "about": "Om oss",
+    "freeQuote": "Gratis offert"
+  },
+  "footer": {
+    "desc": "Levererar förstklassig byggnation och renovering över hela Skandinavien.",
+    "quickLinks": "Snabblänkar",
+    "contact": "Kontakta oss",
+    "address": "123 Nordic Way, Stockholm, Sverige",
+    "rights": "Alla rättigheter förbehållna.",
+    "servicesList": [
+      "Kommersiellt byggande",
+      "Bostadsprojekt",
+      "Industrianläggningar",
+      "Renovering & Ombyggnad",
+      "Projektledning"
+    ]
+  },
+  "home": {
+    "badge": "🏆 Skandinaviens #1 Pålitliga Byggpartner",
+    "title1": "Vi bygger ",
+    "titleStronger": "Starkare.",
+    "title2": "Vi bygger ",
+    "titleSmarter": "Smartare.",
+    "heroDesc": "Från första spadtaget till bandklippning levererar BuildPro kommersiella, bostads- och industriprojekt i tid, inom budget och byggda för att hålla en livstid.",
+    "getQuote": "Få en gratis offert",
+    "viewPortfolio": "Se vår portfolio",
+    "stats": {
+      "projects": "Projekt",
+      "yearsExp": "Års Erfarenhet",
+      "clientSat": "Nöjda Kunder",
+      "workers": "Arbetare"
+    },
+    "whatWeDo": "Vad vi gör",
+    "compConstruction": "Omfattande Byggnation",
+    "compDesc": "Från planering till överlämning täcker vi varje fas av byggnationen med expertteam och beprövade processer.",
+    "whyChooseUs": "Varför välja oss",
+    "trustTitle": "Byggnation du kan lita på",
+    "trustDesc": "Vi kombinerar årtionden av praktisk expertis med modern teknologi för att leverera byggnader som står sig genom tiderna.",
+    "learnMore": "Läs mer om oss",
+    "readyStart": "Redo att starta ditt projekt?",
+    "talkExpert": "Prata med vårt expertteam inom teknik och design idag och få en detaljerad, oförbindlig arkitektoffert.",
+    "services": [
+      { "title": "Kommersiellt byggande", "desc": "Kontorstorn, köpcentrum och blandad bebyggelse byggda enligt högsta standard." },
+      { "title": "Bostadsprojekt", "desc": "Skräddarsydda hem, bostadsområden och lyxlägenheter levererade med precision." },
+      { "title": "Renovering & Ombyggnad", "desc": "Ge nytt liv åt befintliga utrymmen med strukturella och interiöra uppgraderingar." },
+      { "title": "Industrianläggningar", "desc": "Lager, fabriker och logistikhubbar konstruerade för maximal prestanda." },
+      { "title": "Infrastruktur", "desc": "Vägar, broar och anläggningsarbeten med gedigen ingenjörskonst i grunden." },
+      { "title": "Projektledning", "desc": "Fullskalig tillsyn — schema, kostnad, kvalitet och intressentrapportering." }
+    ],
+    "features": [
+      { "title": "Licensierade & Certifierade", "desc": "ISO 9001 certifierade inom kvalitetsledning, följer nordiska standarder." },
+      { "title": "Leverans i tid", "desc": "97% av våra projekt levereras på eller före överenskommet slutdatum." },
+      { "title": "Transparent prissättning", "desc": "Detaljerade uppskattningar i förväg — inga dolda kostnader, inga överraskningar." },
+      { "title": "5-års garanti", "desc": "Varje struktur vi bygger har en omfattande 5-års garanti." }
+    ]
+  }
+}
